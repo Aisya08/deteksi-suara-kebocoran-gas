@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistem Deteksi Suara Kebocoran</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <style>
+      .noise-reduction-controls { margin-top:18px; padding:16px; border:1px solid #dce3ea; border-radius:12px; }
+      .noise-reduction-controls label { display:block; margin:8px 0; }
+      .noise-toggle { display:flex !important; align-items:center; gap:8px; }
+      .noise-reduction-controls p { font-size:13px; color:#64748b; }
+      .dual-model-results { width:100%; margin-top:14px; }
+      .dual-model-panel { padding:16px; margin:14px 0; border:1px solid #dce3ea; border-radius:12px; background:#fff; }
+      .dual-model-panel h3 { margin:0 0 5px; }
+      .dual-model-meta { color:#64748b; font-size:12px; margin:0 0 12px; }
+      .dual-model-result { font-size:22px; font-weight:800; margin:8px 0 14px; text-transform:uppercase; }
+      .dual-prob-item { margin:10px 0; }
+      .dual-prob-label { display:flex; justify-content:space-between; gap:12px; font-size:13px; margin-bottom:5px; }
+      .dual-prob-track { height:10px; border-radius:20px; background:#e8edf2; overflow:hidden; }
+      .dual-prob-fill { height:100%; background:#2785cf; border-radius:20px; }
+      .dual-model-note { font-size:13px; line-height:1.5; color:#475569; padding:12px; background:#f1f5f9; border-radius:10px; }
+      .table-wrapper { overflow-x:auto; }
+    </style>
+
+</head>
+
+<body>
+
+<div id="peringatan-prototipe-penelitian"
+     class="peringatan-prototipe"
+     role="alert">
+    <strong>Perhatian: Prototipe Penelitian</strong>
+    <p>
+        Aplikasi ini merupakan prototipe untuk keperluan penelitian
+        deteksi suara menggunakan algoritma Random Forest.
+        Hasil prediksi hanya bersifat informatif dan dapat memiliki
+        kesalahan. Aplikasi ini bukan alat keselamatan, bukan detektor
+        gas profesional, dan tidak boleh digunakan sebagai dasar
+        keputusan keselamatan atau keadaan darurat.
+    </p>
+</div>
+
+
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="brand">
+                <div class="brand-icon">◉</div>
+                <div>
+                    <h2>LeakSound</h2>
+                    <p>Audio Detection System</p>
+                </div>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                Sistem Siap
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="eyebrow">SISTEM MONITORING AUDIO</span>
+
+            <h1>Deteksi Suara<br>
+                <span>Kebocoran Gas atau Pipa</span>
+            </h1>
+
+            <p>
+                Sistem deteksi kebocoran gas/pipa menggunakan Random Forest,
+                Noise Reduction, dan identifikasi sumber suara multikelas.
+            </p>
+        </section>
+
+        <section class="dashboard">
+
+            <div class="card recording-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Monitoring Audio</h3>
+                        <p>Rekam suara melalui mikrofon</p>
+                    </div>
+
+                    <span id="micStatus" class="badge">
+                        Mikrofon Mati
+                    </span>
+                </div>
+
+                <div class="wave-container">
+                    <canvas id="waveCanvas"></canvas>
+
+                    <div id="wavePlaceholder">
+                        <div class="wave-icon">〰</div>
+                        <p>Visualisasi audio akan muncul di sini</p>
+                    </div>
+                </div>
+
+                <div class="record-info">
+                    <span id="recordStatus">Menunggu rekaman</span>
+                    <span id="recordTimer">00:00</span>
+                </div>
+
+                <div class="button-group">
+                    <button id="startBtn" class="btn btn-primary">
+                        ● Mulai Merekam
+                    </button>
+
+                    <button id="stopBtn" class="btn btn-danger" disabled>
+                        ■ Berhenti
+                    </button>
+                </div>
+
+
+                <div class="upload-audio">
+                    <label for="audioFileInput"><strong>Atau unggah audio</strong></label>
+                    <input id="audioFileInput" type="file" accept="audio/*">
+                    <p>Gunakan rekaman audio yang jelas. File diproses per segmen 1 detik.</p>
+                </div>
+
+                <div class="noise-reduction-controls">
+                    <h4>Noise Reduction</h4>
+                    <label for="noiseFileInput">Unggah sampel suara lingkungan (noise reference)</label>
+                    <input id="noiseFileInput" type="file" accept="audio/*">
+                    <label class="noise-toggle" for="aktifkanNoiseReduction">
+                        <input id="aktifkanNoiseReduction" type="checkbox" disabled>
+                        Aktifkan Noise Reduction
+                    </label>
+                    <p id="noiseProfileStatus">Belum ada profil noise. Fitur ini opsional.</p>
+                </div>
+
+                <div id="processStatus" class="process-status">
+                    Sistem siap digunakan.
+                </div>
+
+            </div>
+
+            <div class="card result-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Hasil Deteksi</h3>
+                        <p>Hasil klasifikasi Random Forest</p>
+                    </div>
+
+                    <span class="result-icon">⌕</span>
+                </div>
+
+                <div id="resultDisplay" class="result-display">
+                    <div class="result-symbol">?</div>
+                    <h2>Belum Ada Hasil</h2>
+                    <p>Silakan lakukan perekaman audio.</p>
+                </div>
+
+                <div id="hasil-prediksi-gabungan" class="dual-model-results">
+                    <p>Hasil deteksi kebocoran dan identifikasi sumber suara akan tampil di sini.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="card history-card">
+
+            <div class="card-heading">
+                <div>
+                    <h3>Riwayat Deteksi</h3>
+                    <p>Daftar hasil pemeriksaan audio</p>
+                </div>
+
+                <button id="clearHistoryBtn" class="btn-clear">
+                    Hapus Riwayat
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Waktu</th>
+                            <th>Deteksi</th>
+                            <th>P(Bocor)</th>
+                            <th>P(Normal)</th>
+                            <th>Sumber suara</th>
+                            <th>AC</th>
+                            <th>Desis manusia</th>
+                            <th>Kipas</th>
+                            <th>Ular</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="10" class="empty-history">
+                                Belum ada riwayat deteksi.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="information">
+
+            <div class="info-card">
+                <span>01</span>
+                <h4>Rekam Audio</h4>
+                <p>Ambil suara menggunakan mikrofon.</p>
+            </div>
+
+            <div class="info-card">
+                <span>02</span>
+                <h4>Ekstraksi Fitur</h4>
+                <p>Analisis audio menggunakan STFT, Mel Spectrogram, dan MFCC.</p>
+            </div>
+
+            <div class="info-card">
+                <span>03</span>
+                <h4>Klasifikasi Ganda</h4>
+                <p>Deteksi bocor/normal dan identifikasi sumber suara dengan dua Random Forest.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            Sistem Deteksi Suara Kebocoran Gas atau Pipa
+            &copy; 2026
+        </p>
+        <p>Random Forest Classification</p>
+    </footer>
+
+    <script src="./js/audio-processing.js"></script>
+    <script src="./js/predictor.js"></script>
+    <script src="./js/app.js"></script>
+
+</body>
+</html>

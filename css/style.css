@@ -1,0 +1,541 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2563eb;
+    --dark: #10213b;
+    --background: #f4f7fb;
+    --white: #ffffff;
+    --text: #172b4d;
+    --muted: #75849a;
+    --green: #16a36a;
+    --red: #e34b55;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.header {
+    background: var(--dark);
+    color: white;
+    padding: 18px 0;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--primary);
+    font-size: 25px;
+}
+
+.brand h2 {
+    font-size: 19px;
+}
+
+.brand p {
+    font-size: 11px;
+    color: #aabbd2;
+}
+
+.system-status {
+    font-size: 13px;
+    color: #d4e4f5;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #31d69a;
+    margin-right: 6px;
+}
+
+.hero {
+    padding: 55px 0 35px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 45px);
+    line-height: 1.2;
+    margin: 13px 0;
+    color: var(--dark);
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 22px;
+}
+
+.card {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(30, 50, 80, 0.05);
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.card-heading h3 {
+    font-size: 17px;
+    color: var(--dark);
+}
+
+.card-heading p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.badge {
+    background: #edf1f6;
+    color: #64748b;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.wave-container {
+    height: 190px;
+    background: #f2f6fd;
+    border-radius: 12px;
+    margin: 22px 0 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+#waveCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#wavePlaceholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.wave-icon {
+    color: var(--primary);
+    font-size: 45px;
+}
+
+#wavePlaceholder p {
+    font-size: 12px;
+}
+
+.record-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 15px 0;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 17px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #174fca;
+}
+
+.btn-danger {
+    background: #fff0f0;
+    color: var(--red);
+}
+
+.process-status {
+    background: #f3f6fb;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.result-icon {
+    font-size: 25px;
+    color: var(--primary);
+}
+
+.result-display {
+    min-height: 215px;
+    margin-top: 20px;
+    background: #f5f7fb;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.result-symbol {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #e4ecfb;
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.result-display h2 {
+    font-size: 19px;
+    color: var(--dark);
+}
+
+.result-display p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.probability-section {
+    margin-top: 22px;
+}
+
+.probability-section h4 {
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.probability-item {
+    margin-bottom: 15px;
+}
+
+.probability-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.progress {
+    height: 9px;
+    background: #edf0f5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+
+.leak {
+    background: var(--red);
+}
+
+.normal {
+    background: var(--green);
+}
+
+.history-card {
+    margin-top: 25px;
+}
+
+.btn-clear {
+    background: #fff0f0;
+    color: var(--red);
+    border: none;
+    padding: 9px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 450px;
+    font-size: 12px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+}
+
+th {
+    color: var(--muted);
+    font-weight: bold;
+}
+
+.empty-history {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+}
+
+.information {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0 45px;
+}
+
+.info-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.info-card span {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.info-card h4 {
+    margin: 9px 0;
+    font-size: 15px;
+}
+
+.info-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+footer {
+    background: var(--dark);
+    color: #aabbd2;
+    text-align: center;
+    padding: 22px;
+    font-size: 11px;
+}
+
+@media (max-width: 800px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 38px;
+    }
+}
+
+@media (max-width: 550px) {
+    .container {
+        width: 93%;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .information {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .system-status {
+        font-size: 10px;
+    }
+}
+
+
+
+/* ==========================================================
+   FINALISASI TAMPILAN EMPAT KELAS
+   ========================================================== */
+
+.peringatan-prototipe {
+    margin: 16px 0;
+    padding: 14px 18px;
+    border: 1px solid #d9a441;
+    border-left: 5px solid #d9a441;
+    border-radius: 8px;
+    background: #fff8e8;
+    color: #664b13;
+    line-height: 1.6;
+}
+
+.peringatan-prototipe p {
+    margin: 6px 0 0;
+}
+
+.probabilitas-empat-kelas,
+.hasil-empat-kelas,
+.style-prediksi-empat-kelas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.probabilitas-empat-kelas > *,
+.hasil-empat-kelas > *,
+.style-prediksi-empat-kelas > * {
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .probabilitas-empat-kelas,
+    .hasil-empat-kelas,
+    .style-prediksi-empat-kelas {
+        grid-template-columns: 1fr;
+    }
+
+    .peringatan-prototipe {
+        padding: 12px;
+    }
+}
+
+/* Revisi 01: kontrol unggah audio */
+.upload-audio {
+    margin-top: 16px;
+    padding: 14px;
+    border: 1px dashed #9ca3af;
+    border-radius: 10px;
+}
+.upload-audio label {
+    display: block;
+    margin-bottom: 8px;
+}
+.upload-audio input {
+    display: block;
+    max-width: 100%;
+    margin: 6px 0;
+}
+.upload-audio p {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+
+/* Panel Noise Reduction */
+.noise-reduction-panel {
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px solid #dbe3ec;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+.noise-reduction-panel h4 {
+    margin: 0 0 12px;
+}
+.noise-reduction-panel input[type="file"] {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+}
+.noise-reduction-panel p,
+.noise-reduction-panel small {
+    display: block;
+    color: #64748b;
+    line-height: 1.5;
+    margin: 6px 0 10px;
+}
+.noise-toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 12px 0 8px;
+    font-size: 14px;
+}
+.noise-toggle input {
+    width: 17px;
+    height: 17px;
+}
+#hasil-prediksi-empat-kelas {
+    margin-top: 16px;
+}

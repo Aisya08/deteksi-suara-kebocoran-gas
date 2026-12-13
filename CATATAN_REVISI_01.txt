@@ -1,0 +1,16 @@
+REVISI 01
+- Memperbaiki validasi fitur aplikasi dari 50 menjadi 52.
+- Menyelaraskan preprocessing dasar model empat kelas dengan konfigurasi Cell 317:
+  bandpass_filter=false dan normalisasi_amplitudo_tambahan=false.
+- Memindahkan hasil probabilitas empat kelas ke dalam kartu hasil.
+- Mengganti bagian probabilitas BOCOR/NORMAL yang tidak sesuai dengan model utama.
+- Menambahkan unggah audio; file diproses per segmen lengkap 1 detik.
+- File backup asli dipertahankan.
+
+BELUM TERMASUK:
+- Noise Reduction belum diterapkan pada revisi ini. Metode NR perlu ditambahkan
+  sebagai tahap terpisah dengan profil noise yang terukur agar suara desis target
+  tidak ikut terhapus.
+- Model biner Bocor/Normal 52 fitur belum dibuat ulang; ZIP ini hanya memuat
+  aplikasi model utama empat kelas.
+- Perlu uji browser dan validasi audio nyata setelah dipasang di GitHub Pages.

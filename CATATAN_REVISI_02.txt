@@ -1,0 +1,33 @@
+REVISI WEB APP 02
+
+PERBAIKAN
+- Menambahkan implementasi FFT radix-2 dan STFT sesuai referensi ekstraksi:
+  n_fft=512, hop_length=160, frame_length=400, window Hann referensi.
+- STFT menggunakan frame penuh 512 sampel dengan window 400 sampel yang
+  sudah di-zero-pad dan dipusatkan, menghasilkan 97 frame untuk audio 1 detik.
+- Mempertahankan preprocessing dasar model sebagaimana revisi 01
+  (tanpa bandpass tambahan dan tanpa normalisasi amplitudo tambahan).
+- Menambahkan Noise Reduction berbasis spectral subtraction dengan profil
+  noise yang diambil dari file referensi lingkungan minimal 1 detik.
+- Noise Reduction tidak aktif secara default dan hanya dapat diaktifkan
+  setelah profil noise berhasil dimuat.
+- Mengintegrasikan Noise Reduction untuk alur audio unggahan dan mikrofon.
+- Menghapus komponen probabilitas BOCOR/NORMAL yang tidak sesuai dengan
+  model empat kelas; menampilkan area hasil probabilitas AC, Desis manusia,
+  Kipas, dan Ular.
+- Menghapus pemasangan event listener kontrol yang duplikat.
+
+VALIDASI TEKNIS YANG SUDAH DIJALANKAN
+- Sintaks JavaScript audio-processing.js, app.js, dan predictor.js: lolos.
+- Ekstraksi 52 fitur pada audio referensi dibandingkan expected_features:
+  galat absolut maksimum sekitar 1.56e-8; galat rata-rata sekitar 3.58e-10.
+- Model JSON berhasil dimuat: 200 pohon, 52 fitur, 4 kelas.
+- Prediksi uji pada vektor 52 fitur menghasilkan probabilitas empat kelas.
+
+BATAS VALIDASI
+- Pengujian browser langsung (izin mikrofon, decoding berbagai format audio,
+  dan deployment GitHub Pages) tetap perlu dilakukan pada browser pengguna.
+- Dampak Noise Reduction terhadap akurasi klasifikasi belum divalidasi
+  dengan data uji khusus. Gunakan sampel referensi yang hanya berisi noise
+  lingkungan, bukan suara target. Jangan menganggap Noise Reduction otomatis
+  meningkatkan akurasi.
