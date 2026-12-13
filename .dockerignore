@@ -1,0 +1,8 @@
+.git
+.gitignore
+README.md
+CATATAN_REVISI_*.txt
+Dockerfile
+docker-compose.yml
+.DS_Store
+Thumbs.db

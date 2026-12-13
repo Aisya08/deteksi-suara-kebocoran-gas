@@ -1,0 +1,9 @@
+services:
+  leaksound-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: leaksound_deteksi_suara
+    restart: unless-stopped
+    ports:
+      - "8055:8055"

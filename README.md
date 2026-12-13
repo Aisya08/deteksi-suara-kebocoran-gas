@@ -90,6 +90,10 @@ deteksi-suara-kebocoran-gas/
 │   └── referensi_preprocessing_js.json                 # Koefisien SOS band-pass & referensi preprocessing
 ├── CATATAN_REVISI_01.txt                               # Catatan perubahan revisi 01
 ├── CATATAN_REVISI_02.txt                               # Catatan perubahan & validasi teknis revisi 02
+├── Dockerfile                                          # Image nginx:alpine pada port 8055
+├── docker-compose.yml                                  # Orkestrasi container pada port 8055
+├── nginx.conf                                          # Konfigurasi server web statis nginx (port 8055)
+├── .dockerignore                                       # Pengecualian file saat build Docker
 └── README.md                                           # Dokumentasi repositori
 ```
 
@@ -111,6 +115,27 @@ Karena aplikasi memuat file konfigurasi dan model JSON menggunakan `fetch()`, bu
 3. Buka `http://localhost:8000` di browser modern (Chrome, Edge, atau Firefox).
 4. Tunggu hingga status berubah menjadi **Sistem siap** dan **Model Random Forest berhasil dimuat**.
 5. Gunakan **Mulai Merekam** (berikan izin mikrofon) atau **Atau unggah audio** untuk menguji klasifikasi.
+
+---
+
+## Menjalankan dengan Docker (Port 8055)
+
+Aplikasi dapat dijalankan di dalam container `nginx:alpine` pada port `8055`:
+
+### Menggunakan Docker Compose
+```bash
+docker compose up -d --build
+```
+Lalu buka `http://localhost:8055` di browser. Untuk menghentikan container:
+```bash
+docker compose down
+```
+
+### Menggunakan Docker CLI
+```bash
+docker build -t leaksound-web .
+docker run -d --name leaksound_deteksi_suara -p 8055:8055 leaksound-web
+```
 
 ---
 
